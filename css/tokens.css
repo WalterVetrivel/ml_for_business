@@ -1,0 +1,197 @@
+/* Design tokens grounded in KIOT brand colours & Walter's reference palette */
+:root {
+  color-scheme: light;
+
+  /* Core brand palette */
+  --navy-900: #16245c;
+  --navy-800: #2b3550;
+  --slate-600: #556079;
+  --blue-700: #22409a;
+  --orange-500: #f05f36;
+  --orange-700: #b8400f;
+  --night-900: #0b0c0f;
+  --night-850: #111216;
+  --night-plum: #16141b;
+
+  /* KIOT logo colours */
+  --kiot-navy: #1d2a7a;
+  --kiot-sky: #0b7fb3;
+  --kiot-green: #0d7f3a;
+  --kiot-red: #c8202f;
+
+  --brand-gradient: linear-gradient(90deg, var(--kiot-navy), var(--kiot-sky) 45%, var(--kiot-green) 75%, var(--orange-500));
+  --accent-magenta: #b0127a;
+  --accent-magenta: light-dark(#b0127a, #ff7ad1);
+  --hero-gradient: linear-gradient(95deg, #1d2a7a 0%, #b4237a 52%, #f05f36 100%);
+
+  /* Typography */
+  --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Compact type scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-h3: 1.25rem;
+  --text-h2: 1.5rem;
+  --text-h1: 2rem;
+
+  /* Subtle top-left to bottom-right blue -> white -> orange page gradient */
+  --bg-1: #e6ecf9;
+  --bg-2: #f9fafd;
+  --bg-3: #fdf0e7;
+
+  /* Glassmorphism surfaces (light) */
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-strong: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-inset: rgba(230, 236, 249, 0.55);
+  --surface-hover: rgba(22, 36, 92, 0.06);
+
+  /* Ink & Borders (WCAG 2.2 AA >= 4.5:1) */
+  --ink-primary: var(--navy-900);
+  --ink-secondary: var(--navy-800);
+  --ink-muted: var(--slate-600);
+  --border-subtle: rgba(22, 36, 92, 0.11);
+  --border-strong: rgba(22, 36, 92, 0.22);
+
+  /* Actions & Tones */
+  --cta-bg: var(--navy-900);
+  --cta-bg-hover: var(--blue-700);
+  --cta-ink: #ffffff;
+
+  --accent-primary: var(--blue-700);
+  --accent-primary-hover: var(--navy-900);
+  --accent-primary-soft: rgba(34, 64, 154, 0.11);
+
+  --accent-eval: #086a96;
+  --accent-eval-soft: rgba(11, 127, 179, 0.14);
+
+  --accent-opt: #a8400f;
+  --accent-opt-soft: rgba(240, 95, 54, 0.14);
+
+  --accent-xai: var(--kiot-navy);
+  --accent-xai-soft: rgba(29, 42, 122, 0.12);
+
+  --accent-seg: #0b6b31;
+  --accent-seg-soft: rgba(13, 127, 58, 0.13);
+
+  --accent-danger: #b42318;
+  --accent-danger-soft: rgba(180, 35, 24, 0.12);
+
+  --accent-revise: #a8400f;
+  --accent-revise-soft: rgba(240, 95, 54, 0.13);
+
+  /* Chart colours */
+  --chart-1: #22409a;
+  --chart-2: #f05f36;
+  --chart-3: #0d7f3a;
+  --chart-4: #0b7fb3;
+  --chart-5: #b42318;
+  --chart-6: #1d2a7a;
+  --chart-grid: rgba(22, 36, 92, 0.12);
+
+  /* Geometry & Glass effects */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --blur: 16px;
+  --shadow-soft: 0 4px 16px rgba(22, 36, 92, 0.06);
+  --shadow-overlay: 0 12px 32px rgba(22, 36, 92, 0.15);
+
+  /* Layout metrics */
+  --topbar-h: 60px;
+  --sidebar-w: 244px;
+  --sidebar-collapsed-w: 68px;
+  --toc-w: 224px;
+  --content-max: 1120px;
+
+  /* Motion */
+  --dur-fast: 140ms;
+  --dur-base: 210ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Near-black dark theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-1: var(--night-900);
+  --bg-2: var(--night-850);
+  --bg-3: var(--night-plum);
+
+  --surface-glass: rgba(22, 24, 30, 0.76);
+  --surface-glass-strong: rgba(26, 28, 36, 0.92);
+  --surface-solid: #18191e;
+  --surface-inset: rgba(32, 35, 45, 0.78);
+  --surface-hover: rgba(143, 168, 240, 0.13);
+
+  --ink-primary: #f5f7fc;
+  --ink-secondary: #dce2f0;
+  --ink-muted: #a9b3cc;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  --cta-bg: #8fa8f0;
+  --cta-bg-hover: #a9bef7;
+  --cta-ink: var(--night-900);
+
+  --accent-primary: #8fa8f0;
+  --accent-primary-hover: #b3c5f8;
+  --accent-primary-soft: rgba(143, 168, 240, 0.16);
+
+  --accent-eval: #6fd0ff;
+  --accent-eval-soft: rgba(111, 208, 255, 0.15);
+
+  --accent-opt: #ffab85;
+  --accent-opt-soft: rgba(255, 171, 133, 0.15);
+
+  --accent-xai: #a9b6ff;
+  --accent-xai-soft: rgba(169, 182, 255, 0.16);
+
+  --accent-seg: #7be0a3;
+  --accent-seg-soft: rgba(123, 224, 163, 0.15);
+
+  --accent-danger: #ff9b91;
+  --accent-danger-soft: rgba(255, 155, 145, 0.16);
+
+  --accent-revise: #ff9a73;
+  --accent-revise-soft: rgba(255, 154, 115, 0.15);
+  --accent-magenta: #ff7ad1;
+  --hero-gradient: linear-gradient(95deg, #8fa8f0 0%, #f472b6 52%, #ff9a73 100%);
+
+  --chart-1: #8fa8f0;
+  --chart-2: #ff9a73;
+  --chart-3: #6ee7a0;
+  --chart-4: #6fd0ff;
+  --chart-5: #ff9b91;
+  --chart-6: #a9b6ff;
+  --chart-grid: rgba(255, 255, 255, 0.14);
+
+  --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.42);
+  --shadow-overlay: 0 14px 36px rgba(0, 0, 0, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[data-motion="reduced"] {
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+}
+
+[data-motion="reduced"] html,
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+@view-transition {
+  navigation: auto;
+}

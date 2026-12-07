@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>Model Optimisation | ML for Business</title>
+  <meta name="description" content="Underfitting, overfitting, validation curves, hyperparameters, regularisation and handling class imbalance.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" type="button" class="icon-btn icon-btn-sq" aria-label="Toggle navigation sidebar" aria-expanded="true" aria-controls="site-sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+        <span>ML for Business</span>
+      </a>
+    </div>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+<a href="evaluation.html">Evaluation</a>
+<a href="optimisation.html" aria-current="page">Optimisation</a>
+<a href="explainable-ai.html">Explainable AI</a>
+<a href="segmentation.html">Segmentation</a>
+<a href="playground.html">Playground</a>
+<a href="resources.html">Resources</a>
+<a href="about.html">About</a>
+    </nav>
+    <div class="topbar-controls">
+      <button id="theme-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Switch theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><span class="btn-label">Light</span>
+      </button>
+      <button id="motion-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Toggle reduced motion">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="btn-label">Motion on</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="sidebar" aria-label="Course pages">
+      <ul class="sidebar-nav">
+        <li><a href="index.html" title="Home"><span class="nav-icon-tile nav-icon-tile--home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="sidebar-label">Home</span></a></li>
+<li><a href="evaluation.html" title="Evaluation"><span class="nav-icon-tile nav-icon-tile--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span class="sidebar-label">Evaluation</span></a></li>
+<li><a href="optimisation.html" title="Optimisation" aria-current="page"><span class="nav-icon-tile nav-icon-tile--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></span><span class="sidebar-label">Optimisation</span></a></li>
+<li><a href="explainable-ai.html" title="Explainable AI"><span class="nav-icon-tile nav-icon-tile--xai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="sidebar-label">Explainable AI</span></a></li>
+<li><a href="segmentation.html" title="Segmentation"><span class="nav-icon-tile nav-icon-tile--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span><span class="sidebar-label">Segmentation</span></a></li>
+<li><a href="playground.html" title="Playground"><span class="nav-icon-tile nav-icon-tile--play"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v5.5L5.2 18.6A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.4L14 8.5V3"/></svg></span><span class="sidebar-label">Playground</span></a></li>
+<li><a href="resources.html" title="Resources"><span class="nav-icon-tile nav-icon-tile--book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="sidebar-label">Resources</span></a></li>
+<li><a href="about.html" title="About"><span class="nav-icon-tile nav-icon-tile--info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg></span><span class="sidebar-label">About</span></a></li>
+      </ul>
+      <div class="sidebar-credits">
+        <div class="sidebar-credits-eyebrow">Made by</div>
+        <div class="sidebar-credits-name">Walter Vetrivel S</div>
+        <div>Assistant Professor, CSE</div>
+        <div>Knowledge Institute of Technology, Salem</div>
+        <div class="sidebar-credits-links">
+          <a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          <a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="page-frame page-frame--with-toc">
+      <main id="main-content" class="main-article">
+        
+<header class="page-header">
+  <h1>Model Optimisation</h1>
+</header>
+
+<section id="fit-curve" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></span>
+    <h2>Underfitting, Overfitting and the Validation Curve</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>Compare training and validation scores to diagnose fit. <button type="button" class="term-tip" data-term="underfitting"><strong>Underfitting</strong></button> means the model is too simple (both scores low). <button type="button" class="term-tip" data-term="overfitting"><strong>Overfitting</strong></button> means it memorised training noise (training near 1.0, validation much lower). Drag the tree depth slider on the <button type="button" class="term-tip" data-term="validation-curve"><strong>validation curve</strong></button> below to find the sweet spot.</p>
+
+  <div class="viz-panel">
+    <div class="viz-split">
+      <div class="viz-canvas-box">
+        <svg id="val-curve-svg" class="viz-svg" viewBox="0 0 480 250" role="img" aria-label="Validation curve for decision tree depth 1 to 12"></svg>
+      </div>
+      <div class="viz-controls">
+        <div class="control-field">
+          <div class="control-header">
+            <label for="depth-slider">Tree max_depth</label>
+            <span id="depth-val" class="control-value">5</span>
+          </div>
+          <input id="depth-slider" type="range" min="1" max="12" step="1" value="5">
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="kpi-label">Training score</div><div id="vc-train" class="kpi-val">-</div></div>
+          <div class="kpi-box"><div class="kpi-label">Validation score</div><div id="vc-val" class="kpi-val">-</div></div>
+          <div class="kpi-box"><div class="kpi-label">Gap</div><div id="vc-gap" class="kpi-val">-</div></div>
+        </div>
+        <div class="example-box">
+          <div id="vc-status" class="example-label">Good fit</div>
+          <p id="vc-advice"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hyperparameters" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+    <h2>Hyperparameters and Search Strategies</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>Parameters (such as regression weights) are learned from data. A <button type="button" class="term-tip" data-term="hyperparameter"><strong>hyperparameter</strong></button> (such as <code>max_depth</code> or <code>n_estimators</code>) is set by you before training, like the oven temperature rather than the cake. Compare <button type="button" class="term-tip" data-term="grid-search"><strong>grid search</strong></button> against <button type="button" class="term-tip" data-term="random-search"><strong>random search</strong></button> below.</p>
+
+  <div class="viz-panel">
+    <div class="viz-split">
+      <div class="viz-canvas-box">
+        <svg id="search-svg" class="viz-svg" viewBox="0 0 280 272" role="img" aria-label="Grid search versus random search diagram"></svg>
+      </div>
+      <div class="viz-controls">
+        <div class="seg-control" role="group" aria-label="Search strategy">
+          <button type="button" class="seg-btn" data-search-mode="grid" aria-pressed="true">Grid Search (3×3)</button>
+          <button type="button" class="seg-btn" data-search-mode="random" aria-pressed="false">Random Search (9 trials)</button>
+        </div>
+        <button id="resample-random" type="button" class="btn btn--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg><span>Resample random trials</span></button>
+        <p id="search-note"></p>
+        <pre class="code-block">grid = GridSearchCV(
+  RandomForestClassifier(),
+  {"max_depth": [3, 5, 8],
+   "n_estimators": [100, 300, 500]},
+  cv=5, scoring="recall")</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="regularisation" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></span>
+    <h2>Regularisation</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p><button type="button" class="term-tip" data-term="regularisation"><strong>Regularisation</strong></button> adds a complexity penalty to model error so the model prefers simple patterns that generalise to new customers.</p>
+  <div class="card-grid-3 card-grid-3--subgrid">
+    <article class="glass-card">
+      <div class="card-icon section-icon--primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+      <h3 class="card-title">L2 (Ridge)</h3>
+      <div class="tag-row"><span class="tag tag--primary">Loss + λ Σ w²</span></div>
+      <p>Shrinks all weights toward zero. Works well when many business features each contribute a small signal.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--opt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></div>
+      <h3 class="card-title">L1 (Lasso)</h3>
+      <div class="tag-row"><span class="tag tag--opt">Loss + λ Σ |w|</span></div>
+      <p>Pushes weak weights to exactly zero, giving built-in feature selection to drop noisy columns.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 class="card-title">Trees &amp; Boosting</h3>
+      <div class="tag-row"><span class="tag tag--seg">Depth &amp; Early Stop</span></div>
+      <p>Limit <code>max_depth</code>, set <code>min_samples_leaf</code>, or stop boosting rounds as soon as validation score stops improving.</p>
+    </article>
+  </div>
+</section>
+
+<section id="imbalance" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+    <h2>Handling Class Imbalance</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>With <button type="button" class="term-tip" data-term="class-imbalance"><strong>class imbalance</strong></button>, models often ignore rare churners. Compare four practical fixes measured on ConnectTel's <code>churn_data.csv</code> test set (never resample the test set; keep <button type="button" class="term-tip" data-term="smote"><strong>SMOTE</strong></button> inside training folds only).</p>
+
+  <div class="viz-panel">
+    <div class="seg-control" role="group" aria-label="Imbalance strategy selector">
+      <button type="button" class="seg-btn" data-imb-key="default_05" aria-pressed="true">Default (0.50)</button>
+      <button type="button" class="seg-btn" data-imb-key="threshold_03" aria-pressed="false">Threshold 0.30</button>
+      <button type="button" class="seg-btn" data-imb-key="threshold_02" aria-pressed="false">Threshold 0.20</button>
+      <button type="button" class="seg-btn" data-imb-key="balanced_05" aria-pressed="false">class_weight="balanced"</button>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-box"><div class="kpi-label">Recall</div><div id="imb-rec" class="kpi-val">-</div></div>
+      <div class="kpi-box"><div class="kpi-label">Precision</div><div id="imb-prec" class="kpi-val">-</div></div>
+      <div class="kpi-box"><div class="kpi-label">F1 Score</div><div id="imb-f1" class="kpi-val">-</div></div>
+      <div class="kpi-box"><div class="kpi-label">Business Cost</div><div id="imb-cost" class="kpi-val">-</div></div>
+    </div>
+    <p id="imb-note"></p>
+  </div>
+</section>
+
+<section id="where-gains-come" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <h2>Where Real Improvements Come From</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>In real business projects, the largest gains usually come from the top of this priority order rather than hours of tuning.</p>
+  <div class="glass-card">
+    <ol class="step-list">
+      <li><strong>Better data and labels (largest impact):</strong> fix errors, include recent months, and define churn cleanly.</li>
+      <li><strong>Better features:</strong> engineer signals like support calls in the last 30 days or days since last recharge.</li>
+      <li><strong>Right metric and threshold:</strong> optimise expected rupee cost instead of default accuracy at 0.5.</li>
+      <li><strong>Suitable algorithm:</strong> gradient boosting or random forests usually lead on tabular business data.</li>
+      <li><strong>Hyperparameter tuning (do last):</strong> squeeze out the final few percentage points once the foundation is solid.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="key-points" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--revise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M13 6h8M3 17l2 2 4-4M13 16h8"/></svg></span>
+    <h2>Key points</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <div class="glass-card">
+    <ul class="key-points-list">
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A model that scores 99% on training data should worry you until you check the validation gap.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Use validation curves and cross-validation to pick complexity settings before touching the test set.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Random search explores more distinct values per hyperparameter than grid search for the same compute budget.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Start imbalance handling with <code>class_weight="balanced"</code> and threshold tuning; apply SMOTE to training data only.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Invest in cleaner data and stronger domain features before deep hyperparameter sweeps.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--revise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+    <h2>Quiz</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <div id="opt-quiz" class="quiz-card"></div>
+</section>
+
+        <nav class="pager-nav" aria-label="Page navigation"><a class="pager-link" href="evaluation.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pager-meta"><span class="pager-dir">Previous</span><span class="pager-title">Evaluation</span></span></a><a class="pager-link pager-link--next" href="explainable-ai.html"><span class="pager-meta"><span class="pager-dir">Next</span><span class="pager-title">Explainable AI</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+      </main>
+      
+        <aside id="page-toc" class="toc-aside" aria-label="On this page">
+          <div class="toc-heading">On this page</div>
+          <div class="toc-group-label toc-group-label--learn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Learn</span></div>
+          <ul class="toc-list">
+            <li><a href="#fit-curve">Validation curve</a></li>
+<li><a href="#hyperparameters">Hyperparameters & search</a></li>
+<li><a href="#regularisation">Regularisation</a></li>
+<li><a href="#imbalance">Class imbalance</a></li>
+<li><a href="#where-gains-come">Where gains come from</a></li>
+          </ul>
+          <div class="toc-divider" aria-hidden="true"></div>
+          <div class="toc-group-label toc-group-label--revise"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Revise</span></div>
+          <ul class="toc-list toc-list--revise">
+            <li><a href="#key-points"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M13 6h8M3 17l2 2 4-4M13 16h8"/></svg><span>Key points</span></a></li>
+            <li><a href="#quiz"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Quiz</span></a></li>
+          </ul>
+        </aside>
+        
+    </div>
+  </div>
+
+  <div class="floating-controls">
+    <button id="mobile-toc-btn" type="button" class="fab-btn fab-btn--toc" aria-expanded="false" aria-controls="page-toc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>On this page</span></button>
+    <button id="back-to-top" type="button" class="fab-btn fab-btn--top" hidden aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>Back to top</span>
+    </button>
+  </div>
+
+  
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo-wrap" href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Knowledge Institute of Technology website">
+          <img class="footer-logo" src="assets/images/kiot-logo.png" alt="Knowledge Institute of Technology, Salem">
+        </a>
+        <div class="footer-note"><span class="footer-fdp-title">FDP on Machine Learning for Business and Industry Applications</span>Organised by Departments of AI&amp;DS and MCA, <a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer">Knowledge Institute of Technology, Salem</a>.</div>
+      </div>
+      <ul class="footer-links" aria-label="External links">
+        <li><a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's LinkedIn</span></a></li>
+        <li><a href="https://drive.google.com/drive/folders/1N-1-jAX7wDktnXC8rqw4mg9tX9VHjla3?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Session Resources</span></a></li>
+        <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Kaggle Learn</span></a></li>
+        <li><a href="https://www.linkedin.com/showcase/cse-kiot/posts/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CSE KIOT LinkedIn</span></a></li>
+        <li><a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>KIOT Website</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/glossary-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tooltips.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/viz-optimisation.js" defer></script>
+</body>
+</html>

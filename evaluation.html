@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>Model Evaluation | ML for Business</title>
+  <meta name="description" content="Train/validation/test splits, cross-validation, regression and classification metrics, decision thresholds and ROC-AUC.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" type="button" class="icon-btn icon-btn-sq" aria-label="Toggle navigation sidebar" aria-expanded="true" aria-controls="site-sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+        <span>ML for Business</span>
+      </a>
+    </div>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+<a href="evaluation.html" aria-current="page">Evaluation</a>
+<a href="optimisation.html">Optimisation</a>
+<a href="explainable-ai.html">Explainable AI</a>
+<a href="segmentation.html">Segmentation</a>
+<a href="playground.html">Playground</a>
+<a href="resources.html">Resources</a>
+<a href="about.html">About</a>
+    </nav>
+    <div class="topbar-controls">
+      <button id="theme-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Switch theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><span class="btn-label">Light</span>
+      </button>
+      <button id="motion-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Toggle reduced motion">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="btn-label">Motion on</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="sidebar" aria-label="Course pages">
+      <ul class="sidebar-nav">
+        <li><a href="index.html" title="Home"><span class="nav-icon-tile nav-icon-tile--home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="sidebar-label">Home</span></a></li>
+<li><a href="evaluation.html" title="Evaluation" aria-current="page"><span class="nav-icon-tile nav-icon-tile--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span class="sidebar-label">Evaluation</span></a></li>
+<li><a href="optimisation.html" title="Optimisation"><span class="nav-icon-tile nav-icon-tile--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></span><span class="sidebar-label">Optimisation</span></a></li>
+<li><a href="explainable-ai.html" title="Explainable AI"><span class="nav-icon-tile nav-icon-tile--xai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="sidebar-label">Explainable AI</span></a></li>
+<li><a href="segmentation.html" title="Segmentation"><span class="nav-icon-tile nav-icon-tile--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span><span class="sidebar-label">Segmentation</span></a></li>
+<li><a href="playground.html" title="Playground"><span class="nav-icon-tile nav-icon-tile--play"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v5.5L5.2 18.6A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.4L14 8.5V3"/></svg></span><span class="sidebar-label">Playground</span></a></li>
+<li><a href="resources.html" title="Resources"><span class="nav-icon-tile nav-icon-tile--book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="sidebar-label">Resources</span></a></li>
+<li><a href="about.html" title="About"><span class="nav-icon-tile nav-icon-tile--info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg></span><span class="sidebar-label">About</span></a></li>
+      </ul>
+      <div class="sidebar-credits">
+        <div class="sidebar-credits-eyebrow">Made by</div>
+        <div class="sidebar-credits-name">Walter Vetrivel S</div>
+        <div>Assistant Professor, CSE</div>
+        <div>Knowledge Institute of Technology, Salem</div>
+        <div class="sidebar-credits-links">
+          <a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          <a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="page-frame page-frame--with-toc">
+      <main id="main-content" class="main-article">
+        
+<header class="page-header">
+  <h1>Model Evaluation</h1>
+</header>
+
+<section id="accuracy-trap" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+    <h2>Quick Poll: The 95% Accuracy Trap</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>Your team reports 95% <button type="button" class="term-tip" data-term="accuracy"><strong>accuracy</strong></button> on the test set for predicting ConnectTel <button type="button" class="term-tip" data-term="churn"><strong>churn</strong></button>. A retention offer costs ₹500 and a lost customer costs ₹6,000 a year. Should you ship the model today?</p>
+  <div class="glass-card">
+    <div class="seg-control" role="group" aria-label="Quick poll choices">
+      <button type="button" class="seg-btn" data-poll-choice="A" aria-pressed="false">A. Yes, ship it (95% sounds strong)</button>
+      <button type="button" class="seg-btn" data-poll-choice="B" aria-pressed="false">B. Not yet (I need more detail)</button>
+      <button type="button" class="seg-btn" data-poll-choice="C" aria-pressed="false">C. No (something seems off)</button>
+    </div>
+    <p id="poll-result" class="quiz-feedback mt-12" hidden></p>
+  </div>
+  <div class="example-box">
+    <div class="example-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg><span>Example</span></div>
+    <p><strong>Everyday:</strong> If 99% of airport bags are safe, a scanner that marks every bag safe has 99% accuracy and fails completely. <strong>ConnectTel:</strong> Because only 5% of customers churn, predicting nobody churns scores 95% accuracy while catching 0 of 50 churners.</p>
+  </div>
+</section>
+
+<section id="data-splits" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+    <h2>Training, Validation and Test Sets</h2>
+    <button type="button" class="info-btn" data-dialog="dlg-leakage" data-tip="Learn more" aria-label="Learn more about data leakage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg></button>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>A model is only useful on customers it has never seen. Before training, split data into three parts using a <button type="button" class="term-tip" data-term="stratified-split"><strong>stratified split</strong></button> so every part keeps the same 5% churn mix, and guard against <button type="button" class="term-tip" data-term="data-leakage"><strong>data leakage</strong></button>.</p>
+  <div class="card-grid-3 card-grid-3--subgrid">
+    <article class="glass-card">
+      <div class="card-icon section-icon--primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <h3 class="card-title">Training set (60%)</h3>
+      <div class="tag-row"><span class="tag tag--primary">Study material</span></div>
+      <p>The <button type="button" class="term-tip" data-term="training-set"><strong>training set</strong></button> gives the model both customer features and true outcomes so it can learn patterns.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--opt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></div>
+      <h3 class="card-title">Validation set (20%)</h3>
+      <div class="tag-row"><span class="tag tag--opt">Practice tests</span></div>
+      <p>The <button type="button" class="term-tip" data-term="validation-set"><strong>validation set</strong></button> is checked many times during development to compare algorithms and tune settings.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 class="card-title">Test set (20%)</h3>
+      <div class="tag-row"><span class="tag tag--seg">Final exam</span></div>
+      <p>The <button type="button" class="term-tip" data-term="test-set"><strong>test set</strong></button> stays locked away until the very end. Use it once to report an honest score.</p>
+    </article>
+  </div>
+</section>
+
+<section id="cross-validation" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg></span>
+    <h2>K-Fold Cross-Validation</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>One validation split can be lucky or unlucky. <button type="button" class="term-tip" data-term="cross-validation"><strong>K-fold cross-validation</strong></button> divides training data into <em>k</em> equal folds, trains on <em>k - 1</em> folds, and scores on the held-out fold <em>k</em> times. Click any round below to inspect the folds.</p>
+  <div class="viz-panel">
+    <div class="viz-split">
+      <div class="viz-canvas-box">
+        <svg id="kfold-svg" class="viz-svg" viewBox="0 0 630 212" role="img" aria-label="5-fold cross-validation diagram"></svg>
+      </div>
+      <div class="viz-controls">
+        <div class="control-header"><span>Inspect round</span><span class="control-value">0.84 ± 0.02</span></div>
+        <div class="seg-control" role="group" aria-label="Cross-validation rounds">
+          <button type="button" class="seg-btn" data-fold-round="0" aria-pressed="true">Round 1</button>
+          <button type="button" class="seg-btn" data-fold-round="1" aria-pressed="false">Round 2</button>
+          <button type="button" class="seg-btn" data-fold-round="2" aria-pressed="false">Round 3</button>
+          <button type="button" class="seg-btn" data-fold-round="3" aria-pressed="false">Round 4</button>
+          <button type="button" class="seg-btn" data-fold-round="4" aria-pressed="false">Round 5</button>
+        </div>
+        <p id="kfold-detail"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="regression-metrics" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+    <h2>Regression Metrics</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>When predicting a number (such as next year spend in rupees), summarise errors using <button type="button" class="term-tip" data-term="mae"><strong>MAE</strong></button>, <button type="button" class="term-tip" data-term="rmse"><strong>RMSE</strong></button> or <button type="button" class="term-tip" data-term="r-squared"><strong>R-squared</strong></button>. Lower is better for MAE, MSE, RMSE and MAPE; higher is better for R².</p>
+  <div class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">MAE (4 customers)</div><div class="kpi-val">₹2,750</div></div>
+    <div class="kpi-box"><div class="kpi-label">RMSE (strict on big misses)</div><div class="kpi-val">₹3,040</div></div>
+    <div class="kpi-box"><div class="kpi-label">MAPE</div><div class="kpi-val">9%</div></div>
+    <div class="kpi-box"><div class="kpi-label">R²</div><div class="kpi-val">0.95</div></div>
+  </div>
+  <div class="example-box">
+    <div class="example-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg><span>Example</span></div>
+    <p>Tell a business manager "our forecast is off by about ₹2,750 per customer" (MAE) rather than "RMSE is 3.04". Report metrics in units decision-makers use.</p>
+  </div>
+</section>
+
+<section id="classification-metrics" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+    <h2>Classification Metrics</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>Every yes/no prediction (positive = churn) falls into one of four outcomes inside a <button type="button" class="term-tip" data-term="confusion-matrix"><strong>confusion matrix</strong></button>:</p>
+  <div class="card-grid-2 card-grid-2--subgrid">
+    <article class="glass-card">
+      <div class="card-icon section-icon--seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 class="card-title">True Positive (TP)</h3>
+      <div class="tag-row"><span class="tag tag--seg">Caught</span></div>
+      <p>The model predicts churn, and the customer actually churns. A timely offer can save this account.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--danger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+      <h3 class="card-title">False Negative (FN)</h3>
+      <div class="tag-row"><span class="tag tag--danger">Miss · ₹6,000 lost</span></div>
+      <p>The model predicts stay, but the customer churns. This is the most expensive mistake for ConnectTel.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--opt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg></div>
+      <h3 class="card-title">False Positive (FP)</h3>
+      <div class="tag-row"><span class="tag tag--opt">False alarm · ₹500 offer</span></div>
+      <p>The model predicts churn, but the customer stays. We spend ₹500 on an unnecessary retention offer.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 class="card-title">True Negative (TN)</h3>
+      <div class="tag-row"><span class="tag tag--primary">Left alone</span></div>
+      <p>The model predicts stay, and the customer stays. No offer needed and no revenue lost.</p>
+    </article>
+  </div>
+
+  <p>From those four counts we compute the core classification metrics:</p>
+  <div class="card-grid-2 card-grid-2--subgrid">
+    <article class="glass-card">
+      <div class="card-icon section-icon--primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+      <h3 class="card-title"><button type="button" class="term-tip" data-term="accuracy"><strong>Accuracy</strong></button></h3>
+      <div class="tag-row"><span class="tag tag--primary">(TP + TN) ÷ total</span></div>
+      <p>How often the model is right overall. Useful when classes are balanced, misleading when churn is rare.</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--opt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></div>
+      <h3 class="card-title"><button type="button" class="term-tip" data-term="precision"><strong>Precision</strong></button></h3>
+      <div class="tag-row"><span class="tag tag--opt">TP ÷ (TP + FP)</span></div>
+      <p>Of the customers flagged as churners, how many truly churn. Watch precision when false alarms are costly (such as spam filtering).</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+      <h3 class="card-title"><button type="button" class="term-tip" data-term="recall"><strong>Recall</strong></button></h3>
+      <div class="tag-row"><span class="tag tag--seg">TP ÷ (TP + FN)</span></div>
+      <p>Of all real churners, how many the model caught. Watch recall when misses are costly (such as churn, fraud or defects).</p>
+    </article>
+    <article class="glass-card">
+      <div class="card-icon section-icon--xai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+      <h3 class="card-title"><button type="button" class="term-tip" data-term="f1-score"><strong>F1 score</strong></button></h3>
+      <div class="tag-row"><span class="tag tag--xai">2PR ÷ (P + R)</span></div>
+      <p>Balances precision (P) and recall (R) into one harmonic mean. High only when both precision and recall are solid.</p>
+    </article>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg><span>Example</span></div>
+    <p>On 1,000 ConnectTel test customers (50 real churners), our model gets <strong>TP = 35</strong>, <strong>FN = 15</strong>, <strong>FP = 60</strong>, <strong>TN = 890</strong>. That gives <strong>Accuracy = 92.5%</strong>, <strong>Precision = 37%</strong> (35 ÷ 95), <strong>Recall = 70%</strong> (35 ÷ 50), and <strong>F1 = 48%</strong>. Precision is modest, but because false alarms cost only ₹500, recall matters more here.</p>
+  </div>
+</section>
+
+<section id="classification-thresholds" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+    <h2>Confusion Matrix, Thresholds and ROC-AUC</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>A <button type="button" class="term-tip" data-term="confusion-matrix"><strong>confusion matrix</strong></button> separates misses (False Negatives, ₹6,000 lost) from false alarms (False Positives, ₹500 offer). Watch <button type="button" class="term-tip" data-term="recall"><strong>recall</strong></button> when misses are costly and <button type="button" class="term-tip" data-term="precision"><strong>precision</strong></button> when false alarms are costly. Adjust the <button type="button" class="term-tip" data-term="decision-threshold"><strong>decision threshold</strong></button> below on real ConnectTel test predictions (399 customers from <code>churn_data.csv</code>) and watch the <button type="button" class="term-tip" data-term="f1-score"><strong>F1 score</strong></button>, total cost, and <button type="button" class="term-tip" data-term="roc-auc"><strong>ROC-AUC</strong></button> operating point update live.</p>
+
+  <div class="viz-panel">
+    <div class="viz-split">
+      <div>
+        <div class="cm-grid" aria-label="Live confusion matrix">
+          <div></div>
+          <div class="cm-head">Predicted: Churn</div>
+          <div class="cm-head">Predicted: Stay</div>
+          <div class="cm-head">Actual: Churn</div>
+          <div class="cm-cell cm-cell--tp"><div id="cm-tp" class="cm-num">0</div><div class="cm-tag">TP (Caught)</div></div>
+          <div class="cm-cell cm-cell--fn"><div id="cm-fn" class="cm-num">0</div><div class="cm-tag">FN (Missed · ₹6k)</div></div>
+          <div class="cm-head">Actual: Stay</div>
+          <div class="cm-cell cm-cell--fp"><div id="cm-fp" class="cm-num">0</div><div class="cm-tag">FP (Alarm · ₹500)</div></div>
+          <div class="cm-cell cm-cell--tn"><div id="cm-tn" class="cm-num">0</div><div class="cm-tag">TN (Left alone)</div></div>
+        </div>
+        <div class="viz-canvas-box mt-12">
+          <svg id="eval-roc-svg" class="viz-svg" viewBox="0 0 360 260" role="img" aria-label="Live ROC curve with threshold marker"></svg>
+        </div>
+      </div>
+
+      <div class="viz-controls">
+        <div class="control-field">
+          <div class="control-header">
+            <label for="eval-thr-slider">Decision threshold</label>
+            <span id="eval-thr-val" class="control-value">0.30</span>
+          </div>
+          <input id="eval-thr-slider" type="range" min="0.05" max="0.85" step="0.05" value="0.30">
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn--sm" data-preset-thr="0.20"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg><span>Lenient 0.20</span></button>
+          <button type="button" class="btn btn--sm" data-preset-thr="0.50"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>Default 0.50</span></button>
+          <button type="button" class="btn btn--sm" data-preset-thr="0.70"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Strict 0.70</span></button>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="kpi-label">Accuracy</div><div id="kpi-acc" class="kpi-val">-</div></div>
+          <div class="kpi-box"><div class="kpi-label">Precision</div><div id="kpi-prec" class="kpi-val">-</div></div>
+          <div class="kpi-box"><div class="kpi-label">Recall</div><div id="kpi-rec" class="kpi-val">-</div></div>
+          <div class="kpi-box"><div class="kpi-label">F1 Score</div><div id="kpi-f1" class="kpi-val">-</div></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Business Cost (FN × ₹6,000 + FP × ₹500)</div>
+          <div id="kpi-cost" class="kpi-val">-</div>
+        </div>
+        <p>When the positive class is very rare, pair ROC-AUC with <button type="button" class="term-tip" data-term="pr-auc"><strong>PR-AUC</strong></button> because ROC can look optimistic even when precision is weak.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="expand-panel">
+    <summary>Reference table: ConnectTel threshold comparison (1,000 test customers)</summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Threshold</th><th>Caught (TP)</th><th>Missed (FN)</th><th>False alarms (FP)</th><th>Precision / Recall</th><th>Total cost</th></tr></thead>
+        <tbody>
+          <tr><td>0.7 (strict)</td><td>25</td><td>25</td><td>20</td><td>56% / 50%</td><td>₹1,60,000</td></tr>
+          <tr><td>0.5 (default)</td><td>35</td><td>15</td><td>60</td><td>37% / 70%</td><td>₹1,20,000</td></tr>
+          <tr class="is-best"><td>0.3 (lenient)</td><td>44</td><td>6</td><td>150</td><td>23% / 88%</td><td>₹1,11,000 (lowest)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section id="key-points" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--revise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M13 6h8M3 17l2 2 4-4M13 16h8"/></svg></span>
+    <h2>Key points</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <div class="glass-card">
+    <ul class="key-points-list">
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Never rely on accuracy alone when classes are imbalanced; a model predicting nobody churns scores 95% on 5% churn data.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Validate many times during development, but lock the test set away and use it only once at the very end.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Use stratified splits and k-fold cross-validation to get a steady estimate of unseen performance.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>0.5 is a default, not a law. Pick the decision threshold on validation data to minimise business cost.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Agree on the business metric before training and report results in real-world units such as rupees.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--revise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+    <h2>Quiz</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <div id="eval-quiz" class="quiz-card"></div>
+</section>
+
+        <nav class="pager-nav" aria-label="Page navigation"><a class="pager-link" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pager-meta"><span class="pager-dir">Previous</span><span class="pager-title">Home</span></span></a><a class="pager-link pager-link--next" href="optimisation.html"><span class="pager-meta"><span class="pager-dir">Next</span><span class="pager-title">Optimisation</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+      </main>
+      
+        <aside id="page-toc" class="toc-aside" aria-label="On this page">
+          <div class="toc-heading">On this page</div>
+          <div class="toc-group-label toc-group-label--learn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Learn</span></div>
+          <ul class="toc-list">
+            <li><a href="#accuracy-trap">95% accuracy trap</a></li>
+<li><a href="#data-splits">Train, validation and test</a></li>
+<li><a href="#cross-validation">K-fold cross-validation</a></li>
+<li><a href="#regression-metrics">Regression metrics</a></li>
+<li><a href="#classification-metrics">Classification metrics</a></li>
+<li><a href="#classification-thresholds">Thresholds and ROC-AUC</a></li>
+          </ul>
+          <div class="toc-divider" aria-hidden="true"></div>
+          <div class="toc-group-label toc-group-label--revise"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Revise</span></div>
+          <ul class="toc-list toc-list--revise">
+            <li><a href="#key-points"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M13 6h8M3 17l2 2 4-4M13 16h8"/></svg><span>Key points</span></a></li>
+            <li><a href="#quiz"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Quiz</span></a></li>
+          </ul>
+        </aside>
+        
+    </div>
+  </div>
+
+  <div class="floating-controls">
+    <button id="mobile-toc-btn" type="button" class="fab-btn fab-btn--toc" aria-expanded="false" aria-controls="page-toc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>On this page</span></button>
+    <button id="back-to-top" type="button" class="fab-btn fab-btn--top" hidden aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>Back to top</span>
+    </button>
+  </div>
+
+  
+<dialog id="dlg-leakage" class="info-dialog" aria-labelledby="dlg-leakage-title">
+  <div class="dialog-head">
+    <h3 id="dlg-leakage-title">Spotting Data Leakage</h3>
+    <button type="button" class="icon-btn icon-btn-sq" data-dialog-close aria-label="Close modal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="dialog-body">
+    <div class="dialog-inset">
+      <p><strong>Data leakage</strong> happens when training features include clues that would never exist at the moment you make a real prediction.</p>
+    </div>
+    <ol class="step-list">
+      <li>Ask when each column is recorded relative to the event you want to predict.</li>
+      <li>Fit scalers, encoders and resamplers on training data only, then transform validation and test sets.</li>
+      <li>If your validation AUC suddenly jumps above 0.95 on messy customer data, inspect top features for a leak.</li>
+    </ol>
+    <div class="example-box">
+      <div class="example-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg><span>Example</span></div>
+      <p>In ConnectTel's self-learning dataset, <code>cancellation_request_flag</code> looks like a magic predictor, but you only receive a cancellation request after the customer has already decided to leave.</p>
+    </div>
+  </div>
+</dialog>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo-wrap" href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Knowledge Institute of Technology website">
+          <img class="footer-logo" src="assets/images/kiot-logo.png" alt="Knowledge Institute of Technology, Salem">
+        </a>
+        <div class="footer-note"><span class="footer-fdp-title">FDP on Machine Learning for Business and Industry Applications</span>Organised by Departments of AI&amp;DS and MCA, <a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer">Knowledge Institute of Technology, Salem</a>.</div>
+      </div>
+      <ul class="footer-links" aria-label="External links">
+        <li><a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's LinkedIn</span></a></li>
+        <li><a href="https://drive.google.com/drive/folders/1N-1-jAX7wDktnXC8rqw4mg9tX9VHjla3?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Session Resources</span></a></li>
+        <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Kaggle Learn</span></a></li>
+        <li><a href="https://www.linkedin.com/showcase/cse-kiot/posts/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CSE KIOT LinkedIn</span></a></li>
+        <li><a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>KIOT Website</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/glossary-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tooltips.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/viz-evaluation.js" defer></script>
+</body>
+</html>

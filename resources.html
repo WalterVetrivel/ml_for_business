@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>Resources & Glossary | ML for Business</title>
+  <meta name="description" content="Hands-on Colab lab folders, self-learning folder, Kaggle Learn and searchable ML glossary.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" type="button" class="icon-btn icon-btn-sq" aria-label="Toggle navigation sidebar" aria-expanded="true" aria-controls="site-sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+        <span>ML for Business</span>
+      </a>
+    </div>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+<a href="evaluation.html">Evaluation</a>
+<a href="optimisation.html">Optimisation</a>
+<a href="explainable-ai.html">Explainable AI</a>
+<a href="segmentation.html">Segmentation</a>
+<a href="playground.html">Playground</a>
+<a href="resources.html" aria-current="page">Resources</a>
+<a href="about.html">About</a>
+    </nav>
+    <div class="topbar-controls">
+      <button id="theme-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Switch theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><span class="btn-label">Light</span>
+      </button>
+      <button id="motion-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Toggle reduced motion">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="btn-label">Motion on</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="sidebar" aria-label="Course pages">
+      <ul class="sidebar-nav">
+        <li><a href="index.html" title="Home"><span class="nav-icon-tile nav-icon-tile--home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="sidebar-label">Home</span></a></li>
+<li><a href="evaluation.html" title="Evaluation"><span class="nav-icon-tile nav-icon-tile--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span class="sidebar-label">Evaluation</span></a></li>
+<li><a href="optimisation.html" title="Optimisation"><span class="nav-icon-tile nav-icon-tile--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></span><span class="sidebar-label">Optimisation</span></a></li>
+<li><a href="explainable-ai.html" title="Explainable AI"><span class="nav-icon-tile nav-icon-tile--xai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="sidebar-label">Explainable AI</span></a></li>
+<li><a href="segmentation.html" title="Segmentation"><span class="nav-icon-tile nav-icon-tile--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span><span class="sidebar-label">Segmentation</span></a></li>
+<li><a href="playground.html" title="Playground"><span class="nav-icon-tile nav-icon-tile--play"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v5.5L5.2 18.6A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.4L14 8.5V3"/></svg></span><span class="sidebar-label">Playground</span></a></li>
+<li><a href="resources.html" title="Resources" aria-current="page"><span class="nav-icon-tile nav-icon-tile--book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="sidebar-label">Resources</span></a></li>
+<li><a href="about.html" title="About"><span class="nav-icon-tile nav-icon-tile--info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg></span><span class="sidebar-label">About</span></a></li>
+      </ul>
+      <div class="sidebar-credits">
+        <div class="sidebar-credits-eyebrow">Made by</div>
+        <div class="sidebar-credits-name">Walter Vetrivel S</div>
+        <div>Assistant Professor, CSE</div>
+        <div>Knowledge Institute of Technology, Salem</div>
+        <div class="sidebar-credits-links">
+          <a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          <a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="page-frame">
+      <main id="main-content" class="main-article">
+        
+<header class="page-header">
+  <h1>Resources &amp; Glossary</h1>
+</header>
+
+<section class="topic-section">
+  <div class="section-head-stack"><h2>Hands-on Labs &amp; Materials</h2><div class="section-underline" aria-hidden="true"></div></div>
+  <ul class="link-list">
+    <li>
+      <a href="https://drive.google.com/drive/folders/1N-1-jAX7wDktnXC8rqw4mg9tX9VHjla3?usp=drive_link" target="_blank" rel="noopener noreferrer">
+        <span class="link-list-main">
+          <span class="section-icon section-icon--primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+          <span>
+            <span class="link-list-title">All Session Resources (Google Drive)</span><br>
+            <span class="link-list-desc">Slide decks, hands-on folders and ConnectTel datasets.</span>
+          </span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://drive.google.com/drive/folders/17_ha0w7fLiVvl6Mg1ZYwuQGa0ateccTd" target="_blank" rel="noopener noreferrer">
+        <span class="link-list-main">
+          <span class="section-icon section-icon--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <span>
+            <span class="link-list-title">Hands-on Lab: Churn Evaluation, Optimisation &amp; Explainable AI</span><br>
+            <span class="link-list-desc">Google Colab notebooks and churn_data.csv for model evaluation, tuning and SHAP.</span>
+          </span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://drive.google.com/drive/folders/1s3B5vohyH7i0n4rYRpZDYG7uppbiw4e8" target="_blank" rel="noopener noreferrer">
+        <span class="link-list-main">
+          <span class="section-icon section-icon--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span>
+          <span>
+            <span class="link-list-title">Hands-on Lab: Customer Segmentation with K-Means</span><br>
+            <span class="link-list-desc">Google Colab notebooks and connecttel_customers.csv for clustering and market analysis.</span>
+          </span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://drive.google.com/drive/folders/1Qvp-IFag8JZs5G59mB3YxwTHruDGQP3X" target="_blank" rel="noopener noreferrer">
+        <span class="link-list-main">
+          <span class="section-icon section-icon--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span>
+            <span class="link-list-title">Self-learning Folder (Google Drive)</span><br>
+            <span class="link-list-desc">Extended self-paced ConnectTel Churn Lab materials for further practice.</span>
+          </span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="topic-section">
+  <div class="section-head-stack"><h2>External Learning Resources</h2><div class="section-underline" aria-hidden="true"></div></div>
+  <ul class="link-list">
+    <li>
+      <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">
+        <span class="link-list-main">
+          <span class="section-icon section-icon--xai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span>
+            <span class="link-list-title">Kaggle Learn</span><br>
+            <span class="link-list-desc">Free hands-on micro-courses including Machine Learning Explainability and Intermediate ML.</span>
+          </span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener noreferrer">
+        <span class="link-list-main">
+          <span class="section-icon section-icon--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span>
+          <span>
+            <span class="link-list-title">scikit-learn Clustering User Guide</span><br>
+            <span class="link-list-desc">Official documentation comparing K-Means, Hierarchical clustering, DBSCAN and Gaussian mixtures.</span>
+          </span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://christophm.github.io/interpretable-ml-book/" target="_blank" rel="noopener noreferrer">
+        <span class="link-list-main">
+          <span class="section-icon section-icon--xai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <span>
+            <span class="link-list-title">Interpretable Machine Learning (Christoph Molnar)</span><br>
+            <span class="link-list-desc">Free online book covering permutation importance, PDP, SHAP, LIME and counterfactuals.</span>
+          </span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="topic-section">
+  <div class="section-head-stack"><h2>Glossary</h2><div class="section-underline" aria-hidden="true"></div></div>
+  <div class="filter-bar">
+    <label for="glossary-search" class="sr-only">Search glossary terms</label>
+    <input id="glossary-search" class="search-input" type="search" placeholder="Search terms or definitions...">
+    <div class="seg-control" role="group" aria-label="Filter glossary by topic">
+      <button type="button" class="seg-btn" data-gloss-cat="All" aria-pressed="true">All</button>
+      <button type="button" class="seg-btn" data-gloss-cat="Evaluation" aria-pressed="false">Evaluation</button>
+      <button type="button" class="seg-btn" data-gloss-cat="Optimisation" aria-pressed="false">Optimisation</button>
+      <button type="button" class="seg-btn" data-gloss-cat="Explainable AI" aria-pressed="false">Explainable AI</button>
+      <button type="button" class="seg-btn" data-gloss-cat="Segmentation" aria-pressed="false">Segmentation</button>
+    </div>
+    <span id="glossary-count" class="footer-note"></span>
+  </div>
+  <div id="glossary-grid" class="glossary-grid"></div>
+</section>
+
+        <nav class="pager-nav" aria-label="Page navigation"><a class="pager-link" href="playground.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pager-meta"><span class="pager-dir">Previous</span><span class="pager-title">Playground</span></span></a><a class="pager-link pager-link--next" href="about.html"><span class="pager-meta"><span class="pager-dir">Next</span><span class="pager-title">About</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+      </main>
+      
+    </div>
+  </div>
+
+  <div class="floating-controls">
+    
+    <button id="back-to-top" type="button" class="fab-btn fab-btn--top" hidden aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>Back to top</span>
+    </button>
+  </div>
+
+  
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo-wrap" href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Knowledge Institute of Technology website">
+          <img class="footer-logo" src="assets/images/kiot-logo.png" alt="Knowledge Institute of Technology, Salem">
+        </a>
+        <div class="footer-note"><span class="footer-fdp-title">FDP on Machine Learning for Business and Industry Applications</span>Organised by Departments of AI&amp;DS and MCA, <a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer">Knowledge Institute of Technology, Salem</a>.</div>
+      </div>
+      <ul class="footer-links" aria-label="External links">
+        <li><a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's LinkedIn</span></a></li>
+        <li><a href="https://drive.google.com/drive/folders/1N-1-jAX7wDktnXC8rqw4mg9tX9VHjla3?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Session Resources</span></a></li>
+        <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Kaggle Learn</span></a></li>
+        <li><a href="https://www.linkedin.com/showcase/cse-kiot/posts/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CSE KIOT LinkedIn</span></a></li>
+        <li><a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>KIOT Website</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/glossary-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tooltips.js" defer></script>
+  <script src="js/resources.js" defer></script>
+</body>
+</html>

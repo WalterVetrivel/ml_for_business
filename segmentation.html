@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>Customer Segmentation | ML for Business</title>
+  <meta name="description" content="Unsupervised learning, K-Means worked example, StandardScaler, elbow and silhouette methods, ConnectTel personas and RFM.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" type="button" class="icon-btn icon-btn-sq" aria-label="Toggle navigation sidebar" aria-expanded="true" aria-controls="site-sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+        <span>ML for Business</span>
+      </a>
+    </div>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+<a href="evaluation.html">Evaluation</a>
+<a href="optimisation.html">Optimisation</a>
+<a href="explainable-ai.html">Explainable AI</a>
+<a href="segmentation.html" aria-current="page">Segmentation</a>
+<a href="playground.html">Playground</a>
+<a href="resources.html">Resources</a>
+<a href="about.html">About</a>
+    </nav>
+    <div class="topbar-controls">
+      <button id="theme-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Switch theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><span class="btn-label">Light</span>
+      </button>
+      <button id="motion-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Toggle reduced motion">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="btn-label">Motion on</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="sidebar" aria-label="Course pages">
+      <ul class="sidebar-nav">
+        <li><a href="index.html" title="Home"><span class="nav-icon-tile nav-icon-tile--home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="sidebar-label">Home</span></a></li>
+<li><a href="evaluation.html" title="Evaluation"><span class="nav-icon-tile nav-icon-tile--eval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span class="sidebar-label">Evaluation</span></a></li>
+<li><a href="optimisation.html" title="Optimisation"><span class="nav-icon-tile nav-icon-tile--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></span><span class="sidebar-label">Optimisation</span></a></li>
+<li><a href="explainable-ai.html" title="Explainable AI"><span class="nav-icon-tile nav-icon-tile--xai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="sidebar-label">Explainable AI</span></a></li>
+<li><a href="segmentation.html" title="Segmentation" aria-current="page"><span class="nav-icon-tile nav-icon-tile--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span><span class="sidebar-label">Segmentation</span></a></li>
+<li><a href="playground.html" title="Playground"><span class="nav-icon-tile nav-icon-tile--play"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v5.5L5.2 18.6A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.4L14 8.5V3"/></svg></span><span class="sidebar-label">Playground</span></a></li>
+<li><a href="resources.html" title="Resources"><span class="nav-icon-tile nav-icon-tile--book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="sidebar-label">Resources</span></a></li>
+<li><a href="about.html" title="About"><span class="nav-icon-tile nav-icon-tile--info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg></span><span class="sidebar-label">About</span></a></li>
+      </ul>
+      <div class="sidebar-credits">
+        <div class="sidebar-credits-eyebrow">Made by</div>
+        <div class="sidebar-credits-name">Walter Vetrivel S</div>
+        <div>Assistant Professor, CSE</div>
+        <div>Knowledge Institute of Technology, Salem</div>
+        <div class="sidebar-credits-links">
+          <a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          <a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="page-frame page-frame--with-toc">
+      <main id="main-content" class="main-article">
+        
+<header class="page-header">
+  <h1>Customer Segmentation</h1>
+</header>
+
+<section id="unsupervised" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span>
+    <h2>From Churn to Unsupervised Learning</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>Churn prediction asks who will leave, but sending one identical retention offer to every customer wastes budget. <button type="button" class="term-tip" data-term="customer-segmentation"><strong>Customer segmentation</strong></button> uses <button type="button" class="term-tip" data-term="unsupervised-learning"><strong>unsupervised learning</strong></button> (data without answer labels) to group similar customers so each group receives the right product, price and message.</p>
+  <div class="example-box">
+    <div class="example-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg><span>Example</span></div>
+    <p><strong>Customer A (College student, prepaid):</strong> ₹299/month, 40 GB data, 3 months tenure. Wants more data. <strong>Customer B (Business owner, postpaid):</strong> ₹1,499/month, 5 years tenure, heavy calls. Wants reliability and priority support.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Algorithm</th><th>Task</th><th>Idea in one line</th><th>Business example</th></tr></thead>
+      <tbody>
+        <tr class="is-best"><td><button type="button" class="term-tip" data-term="kmeans"><strong>K-Means</strong></button></td><td>Clustering</td><td>Groups points around k centres</td><td>Customer segments</td></tr>
+        <tr><td><button type="button" class="term-tip" data-term="hierarchical"><strong>Hierarchical</strong></button></td><td>Clustering</td><td>Merges closest groups step by step into a tree</td><td>Product families</td></tr>
+        <tr><td><button type="button" class="term-tip" data-term="dbscan"><strong>DBSCAN</strong></button></td><td>Clustering</td><td>Finds dense regions; leaves outliers alone</td><td>Delivery hotspots</td></tr>
+        <tr><td><button type="button" class="term-tip" data-term="gaussian-mixture"><strong>Gaussian mixture</strong></button></td><td>Clustering</td><td>Soft groups with probability of belonging to each</td><td>Overlapping segments</td></tr>
+        <tr><td><button type="button" class="term-tip" data-term="apriori"><strong>Apriori</strong></button></td><td>Association rules</td><td>Finds items often bought together</td><td>Market basket</td></tr>
+        <tr><td><button type="button" class="term-tip" data-term="pca"><strong>PCA</strong></button></td><td>Dimension reduction</td><td>Squeezes many features into a few</td><td>Plotting segments</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kmeans-worked" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></span>
+    <h2>How K-Means Works: Step-by-Step Example</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p><button type="button" class="term-tip" data-term="kmeans"><strong>K-Means</strong></button> forms <em>k</em> groups around a <button type="button" class="term-tip" data-term="centroid"><strong>centroid</strong></button> (the average point of each group) using <button type="button" class="term-tip" data-term="euclidean-distance"><strong>Euclidean distance</strong></button>. Step through the 6-customer ConnectTel example (A to F, <em>k = 2</em>) below.</p>
+
+  <div class="viz-panel">
+    <div class="viz-split">
+      <div class="viz-canvas-box">
+        <svg id="km-walk-svg" class="viz-svg" viewBox="0 0 380 260" role="img" aria-label="K-Means worked example scatter plot"></svg>
+      </div>
+      <div class="viz-controls">
+        <div class="seg-control" role="group" aria-label="K-Means steps">
+          <button type="button" class="seg-btn" data-km-step="0" aria-pressed="true">1. Start</button>
+          <button type="button" class="seg-btn" data-km-step="1" aria-pressed="false">2. Assign</button>
+          <button type="button" class="seg-btn" data-km-step="2" aria-pressed="false">3. Update</button>
+          <button type="button" class="seg-btn" data-km-step="3" aria-pressed="false">4. Repeat</button>
+        </div>
+        <p id="km-walk-note"></p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Customer</th><th>To C1</th><th>To C2</th><th>Group</th></tr></thead>
+            <tbody id="km-walk-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scaling-choosing-k" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></span>
+    <h2>Scaling Features and Choosing k</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>Always apply <button type="button" class="term-tip" data-term="feature-scaling"><strong>feature scaling</strong></button> (<code>StandardScaler</code>) before K-Means so monthly bills in rupees (hundreds to thousands) do not swamp tenure in months or data in GB. Then combine <button type="button" class="term-tip" data-term="inertia"><strong>inertia</strong></button> (elbow method), <button type="button" class="term-tip" data-term="silhouette-score"><strong>silhouette score</strong></button> and business sense to pick <em>k</em>. Explore the real curve from ConnectTel's 2,000 customers below.</p>
+
+  <div class="viz-panel">
+    <div class="viz-split">
+      <div class="viz-canvas-box">
+        <svg id="elbow-svg" class="viz-svg" viewBox="0 0 440 230" role="img" aria-label="Elbow curve for ConnectTel customer segmentation"></svg>
+      </div>
+      <div class="viz-controls">
+        <div class="control-field">
+          <div class="control-header">
+            <label for="elbow-k-slider">Number of clusters (k)</label>
+            <span id="elbow-k-val" class="control-value">4</span>
+          </div>
+          <input id="elbow-k-slider" type="range" min="1" max="8" step="1" value="4">
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="kpi-label">Inertia</div><div id="elbow-inertia" class="kpi-val">-</div></div>
+          <div class="kpi-box"><div class="kpi-label">Silhouette score</div><div id="elbow-sil" class="kpi-val">-</div></div>
+        </div>
+        <p id="elbow-advice"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="segments-practice" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--seg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/></svg></span>
+    <h2>ConnectTel Segments Meet Churn and RFM</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <p>Supervised and unsupervised learning work best together: segments tell you <strong>who</strong> the customer is, and churn models tell you <strong>how risky</strong> they are. For retail, e-commerce and banking, <button type="button" class="term-tip" data-term="rfm"><strong>RFM analysis</strong></button> (Recency, Frequency, Monetary) feeds cleanly into K-Means.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>ConnectTel Segment</th><th>Profile averages</th><th>Churn rate</th><th>Value</th><th>Business action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Premium Loyalists (20%)</strong></td><td>₹1,400 · 25 GB · 50 mo</td><td>5%</td><td>High</td><td>Protect with loyalty rewards and priority support</td></tr>
+        <tr><td><strong>Data Streamers (25%)</strong></td><td>₹800 · 45 GB · 10 mo</td><td>30%</td><td>Medium</td><td>Offer bigger data packs and OTT bundles</td></tr>
+        <tr class="is-highlight"><td><strong>Struggling Switchers (20%)</strong></td><td>₹700 · 12 GB · 6 mo</td><td>45%</td><td>Medium</td><td>Urgent: fix service issues and run onboarding calls</td></tr>
+        <tr><td><strong>Budget Basics (35%)</strong></td><td>₹350 · 4 GB · 30 mo</td><td>10%</td><td>Low</td><td>Low-cost SMS upsell; avoid expensive offers</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="key-points" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--revise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M13 6h8M3 17l2 2 4-4M13 16h8"/></svg></span>
+    <h2>Key points</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <div class="glass-card">
+    <ul class="key-points-list">
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Unsupervised learning discovers natural customer groups when no target label exists.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>K-Means repeats four steps: Choose k and start, Assign to nearest centroid, Update to group averages, Repeat until stable.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Always scale features with StandardScaler before computing Euclidean distances.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Combine elbow inertia, silhouette score and marketing feasibility (typically 3 to 6 segments) to choose k.</span></li>
+      <li><span class="kp-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>K-Means assumes compact, round groups and is sensitive to outliers; refresh segments regularly as customer behaviour shifts.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz" class="topic-section">
+  <div class="section-head-stack"><div class="section-title-row">
+    <span class="section-icon section-icon--revise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+    <h2>Quiz</h2>
+  </div><div class="section-underline" aria-hidden="true"></div></div>
+  <div id="seg-quiz" class="quiz-card"></div>
+</section>
+
+        <nav class="pager-nav" aria-label="Page navigation"><a class="pager-link" href="explainable-ai.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pager-meta"><span class="pager-dir">Previous</span><span class="pager-title">Explainable AI</span></span></a><a class="pager-link pager-link--next" href="playground.html"><span class="pager-meta"><span class="pager-dir">Next</span><span class="pager-title">Playground</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+      </main>
+      
+        <aside id="page-toc" class="toc-aside" aria-label="On this page">
+          <div class="toc-heading">On this page</div>
+          <div class="toc-group-label toc-group-label--learn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Learn</span></div>
+          <ul class="toc-list">
+            <li><a href="#unsupervised">Unsupervised learning</a></li>
+<li><a href="#kmeans-worked">K-Means worked example</a></li>
+<li><a href="#scaling-choosing-k">Scaling and choosing k</a></li>
+<li><a href="#segments-practice">Segments meet churn & RFM</a></li>
+          </ul>
+          <div class="toc-divider" aria-hidden="true"></div>
+          <div class="toc-group-label toc-group-label--revise"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Revise</span></div>
+          <ul class="toc-list toc-list--revise">
+            <li><a href="#key-points"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M13 6h8M3 17l2 2 4-4M13 16h8"/></svg><span>Key points</span></a></li>
+            <li><a href="#quiz"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Quiz</span></a></li>
+          </ul>
+        </aside>
+        
+    </div>
+  </div>
+
+  <div class="floating-controls">
+    <button id="mobile-toc-btn" type="button" class="fab-btn fab-btn--toc" aria-expanded="false" aria-controls="page-toc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>On this page</span></button>
+    <button id="back-to-top" type="button" class="fab-btn fab-btn--top" hidden aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>Back to top</span>
+    </button>
+  </div>
+
+  
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo-wrap" href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Knowledge Institute of Technology website">
+          <img class="footer-logo" src="assets/images/kiot-logo.png" alt="Knowledge Institute of Technology, Salem">
+        </a>
+        <div class="footer-note"><span class="footer-fdp-title">FDP on Machine Learning for Business and Industry Applications</span>Organised by Departments of AI&amp;DS and MCA, <a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer">Knowledge Institute of Technology, Salem</a>.</div>
+      </div>
+      <ul class="footer-links" aria-label="External links">
+        <li><a href="https://github.com/WalterVetrivel/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Walter's LinkedIn</span></a></li>
+        <li><a href="https://drive.google.com/drive/folders/1N-1-jAX7wDktnXC8rqw4mg9tX9VHjla3?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Session Resources</span></a></li>
+        <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Kaggle Learn</span></a></li>
+        <li><a href="https://www.linkedin.com/showcase/cse-kiot/posts/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CSE KIOT LinkedIn</span></a></li>
+        <li><a href="https://kiot.ac.in/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>KIOT Website</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/glossary-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tooltips.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/viz-segmentation.js" defer></script>
+</body>
+</html>
